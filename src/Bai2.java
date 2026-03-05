@@ -2,8 +2,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
-// bài 2
-public class Email {
+
+public class Bai2 {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -27,12 +27,29 @@ public class Email {
                 totalEmail++;
             }
 
-            System.out.println("Số email hợp lệ: ");
+            int count = 0;
+            System.out.println("Số email hợp lệ:");
             for (int i=0; i<email.length(); i++){
-                listEmail.entrySet();
+                count += totalEmail;
+                count++;
+            }
+            System.out.println("Số email không hợp lệ");
+            for(int i=0; i<email.length(); i++){
+                count -= totalEmail;
+                count--;
             }
 
+            System.out.println("Sắp xếp email theo alphabet: ");
         }
 
     }
 }
+
+//nhập số lượng sản phẩm n
+// dùng list để lưu danh sách vuâ nhập
+
+
+//map, regrex
+//map lưu key số nguyên tăng dần từ 1
+//value email hợp
+//rong, sai dinh dang, khaognr trang du
