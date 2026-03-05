@@ -1,55 +1,42 @@
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Scanner;
+import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 
 public class Bai2 {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        System.out.println("Nhập chuỗi email: ");
-        String email = scanner.nextLine();
-        email.split(";");
+        System.out.print("Nhập danh sách email: ");
+        String input = sc.nextLine();
 
-        boolean check = true;
+        String[] emails = input.split(";");
+        Map<Integer, String> checkEmail = new HashMap<>();
 
-        email.endsWith("@gmail.com");
-        email.compareToIgnoreCase(scanner.nextLine());
+        String regex = "^[A-Za-z0-9]+@[A-Za-z0-9.]+$";
+        Pattern pattern = Pattern.compile(regex);
 
-        if (email.isEmpty()){
-            System.out.println("Chuỗi không hợp lệ");
-        } else {
-            Map<String, String> listEmail = new HashMap<>();
-            int totalEmail=0;
-            System.out.println("Tổng số lượng email:");
-            for(int i=0; i<email.length(); i++){
-                email += totalEmail;
-                totalEmail++;
+        int index = 1;
+        int notCorrectEmail = 0;
+
+        for (String email : emails) {
+            email = email.trim();
+            Matcher matcher = pattern.matcher(email);
+
+            if (matcher.matches()) {
+                checkEmail.put(index, email);
+                index++;
+            } else {
+                notCorrectEmail++;
             }
-
-            int count = 0;
-            System.out.println("Số email hợp lệ:");
-            for (int i=0; i<email.length(); i++){
-                count += totalEmail;
-                count++;
-            }
-            System.out.println("Số email không hợp lệ");
-            for(int i=0; i<email.length(); i++){
-                count -= totalEmail;
-                count--;
-            }
-
-            System.out.println("Sắp xếp email theo alphabet: ");
         }
+        System.out.print("Tổng số email nhập vào: " + emails.length);
+        System.out.print("Số email hợp lệ: " + checkEmail.size());
+        System.out.print("Số email không hợp lệ: " + notCorrectEmail);
 
+        System.out.println("Email được sắp xếp theo alphabet:");
+        for (Integer key : checkEmail.keySet()) {
+            System.out.println(key + " - " + checkEmail.get(key));
+        }
     }
 }
-
-//nhập số lượng sản phẩm n
-// dùng list để lưu danh sách vuâ nhập
-
-
-//map, regrex
-//map lưu key số nguyên tăng dần từ 1
-//value email hợp
-//rong, sai dinh dang, khaognr trang du
